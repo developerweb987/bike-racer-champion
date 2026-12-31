@@ -280,20 +280,20 @@ export function buildBike(id: BikeId, colorHex: string, withRider: boolean, ride
     const gripX = id === 'gs150' ? 0.27 : 0.31;
     pose = (steer, tuck, lean, t) => {
       const tk = Math.max(0, Math.min(1.1, tuck));
-      torsoG.rotation.set(-(0.46 + 0.7 * tk), 0, lean * 0.4);
-      torsoG.position.set(0, hip.y - tk * 0.05, hip.z - tk * 0.1 + Math.sin(t * 2.1) * 0.003);
-      headG.rotation.set((0.46 + 0.7 * tk) * 0.85, -steer * 0.5, -lean * 0.2);
+      torsoG.rotation.set(-(0.1 + 0.12 * tk), 0, lean * 0.25);   // upright commuter posture, only a hint of forward lean
+      torsoG.position.set(0, hip.y - tk * 0.01, hip.z - tk * 0.02 + Math.sin(t * 2.1) * 0.003);
+      headG.rotation.set((0.1 + 0.12 * tk) * 1.0, -steer * 0.35, -lean * 0.12);   // eyes level, looking down the road
       for (const a of arms) {
         sh.set(a.sd * 0.17, 0.5, 0).applyEuler(torsoG.rotation).add(torsoG.position);
         grip.set(a.sd * gripX, 0.1, 0.06).applyEuler(bars.rotation).add(bars.position);
-        const r = solve(sh, grip, 0.3, 0.3, pole.set(a.sd * 0.45, -0.75, 0.3));
+        const r = solve(sh, grip, 0.3, 0.3, pole.set(a.sd * 0.3, -0.8, 0.1));
         place(a.u, sh, r.elbow); place(a.l, r.elbow, r.end); a.j.position.copy(r.elbow); a.hand.position.copy(r.end);
       }
       for (const l of legs) {
         hp.set(l.sd * 0.1, 0.02, 0).applyEuler(torsoG.rotation).add(torsoG.position); hp.y = Math.min(hp.y, hip.y);
         foot.set(l.sd * 0.15, R + 0.12, 0.12);
         const flare = l.sd * lean < 0 ? Math.min(1, Math.abs(lean) * 1.6) : 0;
-        const r = solve(hp, foot, 0.4, 0.4, pole.set(l.sd * (0.12 + flare * 0.5), 0.25, -1));
+        const r = solve(hp, foot, 0.4, 0.4, pole.set(l.sd * (0.05 + flare * 0.3), 0.2, -1));
         place(l.u, hp, r.elbow); place(l.l, r.elbow, r.end); l.j.position.copy(r.elbow);
       }
     };
