@@ -37,6 +37,8 @@ export default function App() {
   const [preview, setPreview] = useState<BikeId>(save.bike);
   const [lastRun, setLastRun] = useState<{ mode: GameMode } | null>(null);
   const touch = useRef(isTouchDevice()).current;
+  const [rotHint, setRotHint] = useState(true);
+  useEffect(() => { if (screen === 'play' && touch && rotHint) { const t = setTimeout(() => setRotHint(false), 6000); return () => clearTimeout(t); } }, [screen, touch, rotHint]);
   const screenRef = useRef(screen); screenRef.current = screen;
   const toastId = useRef(0);
 
@@ -159,9 +161,16 @@ export default function App() {
         </>
       )}
 
+      {/* dismissible rotate hint: portrait phones only, both orientations stay fully playable */}
+      {screen === 'play' && touch && rotHint && !paused && (
+        <div className="pointer-events-none absolute inset-x-0 top-[10.5rem] z-20 hidden justify-center portrait:flex">
+          <button className="chip pointer-events-auto !bg-black/70 !text-[10px]" onClick={() => setRotHint(false)}>📱↻ Rotate for best view · tap to hide</button>
+        </div>
+      )}
+
       {/* toasts */}
       {(screen === 'play' || screen === 'report') && (
-        <div className="pointer-events-none absolute inset-x-0 top-28 z-20 flex flex-col items-center gap-1.5">
+        <div className="pointer-events-none absolute inset-x-0 top-28 z-20 flex flex-col items-center gap-1.5 portrait:top-[18.5rem]">
           {toasts.map((t) => (
             <div key={t.id} className={`rounded-xl border px-4 py-1.5 text-sm font-extrabold uppercase tracking-wide shadow-lg backdrop-blur ${t.kind === 'good' ? 'border-emerald-400/60 bg-emerald-500/25 text-emerald-100' : t.kind === 'bad' ? 'border-red-400/70 bg-red-600/40 text-red-50' : t.kind === 'warn' ? 'border-amber-400/70 bg-amber-500/30 text-amber-50' : 'border-white/25 bg-black/55 text-white'}`} style={{ animation: 'toastIn .25s ease both' }}>{t.text}</div>
           ))}

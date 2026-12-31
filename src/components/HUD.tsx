@@ -105,23 +105,23 @@ export function HUD({ hud, settings, cam, radioOn, touch, topSpeed, onPause, onC
 
       {/* top-left */}
       <div className="safe-pad absolute left-0 top-0 flex flex-col gap-2">
-        <div className="rounded-xl bg-black/55 px-4 py-2">
-          <div className="text-[10px] font-bold uppercase tracking-[.2em] text-white/60">Score <span className="text-amber-300">· {hud.nickname}</span></div>
-          <div className="hud-num text-3xl font-black leading-none text-white sm:text-4xl">{fmt(hud.score)}</div>
+        <div className="rounded-xl bg-black/55 px-4 py-2 max-sm:px-2.5 max-sm:py-1">
+          <div className="text-[10px] font-bold uppercase tracking-[.2em] text-white/60 max-sm:tracking-wider">Score <span className="text-amber-300">· {hud.nickname}</span></div>
+          <div className="hud-num text-3xl font-black leading-none text-white max-sm:text-2xl sm:text-4xl">{fmt(hud.score)}</div>
         </div>
         <div className="flex items-center gap-2">
-          <div className="rounded-xl bg-black/55 px-3 py-1.5" style={{ boxShadow: hud.mult > 1 ? `0 0 ${hud.mult * 4}px #ffb02088` : undefined }}>
+          <div className="rounded-xl bg-black/55 px-3 py-1.5 max-sm:px-2 max-sm:py-1" style={{ boxShadow: hud.mult > 1 ? `0 0 ${hud.mult * 4}px #ffb02088` : undefined }}>
             <div className="title-font hud-num text-2xl font-black text-amber-300">x{hud.mult}</div>
             <div className="mt-0.5 h-1 w-14 overflow-hidden rounded bg-white/15"><div className="h-full bg-amber-400" style={{ width: `${hud.multT * 100}%` }} /></div>
           </div>
-          <div className="rounded-xl bg-black/55 px-3 py-1.5"><div className="hud-num text-lg font-extrabold text-emerald-300">Rs {fmt(hud.pkr)}</div><div className="text-[9px] uppercase tracking-widest text-white/50">PKR</div></div>
+          <div className="rounded-xl bg-black/55 px-3 py-1.5 max-sm:px-2 max-sm:py-1"><div className="hud-num text-lg max-sm:text-base font-extrabold text-emerald-300">Rs {fmt(hud.pkr)}</div><div className="text-[9px] uppercase tracking-widest text-white/50">PKR</div></div>
         </div>
         <div className="rounded-lg bg-black/45 px-3 py-1 text-xs font-bold uppercase tracking-wider text-white/80">{fmtDist(hud.dist)}</div>
       </div>
 
       {/* top-center wanted */}
       {hud.mode === 'escape' && (
-        <div className="absolute left-1/2 top-2 -translate-x-1/2 text-center">
+        <div className="absolute left-1/2 top-2 -translate-x-1/2 text-center portrait:top-[13rem]">
           <div className="rounded-xl bg-black/60 px-4 py-1.5">
             <div className="text-[10px] font-bold uppercase tracking-[.25em] text-red-300">Wanted</div>
             <div className="text-xl"><Stars n={hud.wanted} /></div>
@@ -142,14 +142,14 @@ export function HUD({ hud, settings, cam, radioOn, touch, topSpeed, onPause, onC
       {/* top-right */}
       <div className="safe-pad absolute right-0 top-0 flex flex-col items-end gap-2">
         <div className="pointer-events-auto flex gap-1.5">
-          <button className="btn !px-3 !py-2 !text-xs" onClick={onCam} title="Camera (C)">📷 {cam === 'chase' ? 'Chase' : cam === 'fpv' ? 'FPV' : 'Low'}</button>
-          <button className={`btn !px-3 !py-2 !text-xs ${radioOn ? 'btn-green' : ''}`} onClick={onRadio} title="FM 91 (R)">📻 FM 91</button>
-          <button className="btn !px-3 !py-2 !text-xs" onClick={onMissions} title="Missions (P)">🎯</button>
-          <button className="btn !px-3 !py-2 !text-xs" onClick={onPause} title="Pause (Esc)">⏸</button>
+          <button className="btn !min-h-11 !min-w-11 !px-3 !py-2 !text-xs" onClick={onCam} title="Camera (C)">📷<span className="max-sm:hidden"> {cam === 'chase' ? 'Chase' : cam === 'fpv' ? 'FPV' : 'Low'}</span></button>
+          <button className={`btn !min-h-11 !min-w-11 !px-3 !py-2 !text-xs ${radioOn ? 'btn-green' : ''}`} onClick={onRadio} title="FM 91 (R)">📻<span className="max-sm:hidden"> FM 91</span></button>
+          <button className="btn !min-h-11 !min-w-11 !px-3 !py-2 !text-xs" onClick={onMissions} title="Missions (P)">🎯</button>
+          <button className="btn !min-h-11 !min-w-11 !px-3 !py-2 !text-xs" onClick={onPause} title="Pause (Esc)">⏸</button>
         </div>
         <FuelGauge fuel={hud.fuel} low={hud.lowFuel} />
         {!touch && <Radar hud={hud} />}
-        <div className="w-40 rounded-xl bg-black/55 px-3 py-2">
+        <div className="w-40 rounded-xl bg-black/55 px-3 py-2 max-sm:w-28 max-sm:px-2 max-sm:py-1.5">
           <div className="mb-1 flex justify-between text-[10px] font-bold uppercase tracking-widest"><span className="text-cyan-300">Nitro</span><span className="text-white/60">{Math.round(hud.nitro)}%</span></div>
           <div className="h-2.5 overflow-hidden rounded bg-white/15"><div className="h-full rounded" style={{ width: `${hud.nitro}%`, background: 'linear-gradient(90deg,#2aa4ff,#7be7ff)', boxShadow: hud.nitroOn ? '0 0 14px #5ac8ff' : undefined }} /></div>
         </div>
@@ -160,14 +160,14 @@ export function HUD({ hud, settings, cam, radioOn, touch, topSpeed, onPause, onC
       {!touch ? (
         <div className="safe-pad absolute bottom-0 left-0"><Speedo hud={hud} size={210} topSpeed={topSpeed} /></div>
       ) : (
-        <div className="absolute bottom-2 left-1/2 -translate-x-1/2 text-center">
+        <div className="absolute bottom-2 left-1/2 -translate-x-1/2 text-center portrait:bottom-[6.5rem] portrait:left-3 portrait:translate-x-0">
           <div className="rounded-2xl bg-black/55 px-4 py-1"><span className="title-font hud-num text-3xl font-black">{hud.speed}</span><span className="ml-1 text-[10px] text-white/60">KM/H</span><span className="ml-2 rounded bg-amber-400/20 px-1.5 text-sm font-bold text-amber-300">{hud.speed < 2 ? 'N' : hud.gear}</span></div>
         </div>
       )}
 
       {/* tools */}
       {hud.mode === 'escape' && (
-        <div className={`absolute left-1/2 flex -translate-x-1/2 gap-2 ${touch ? 'bottom-14' : 'bottom-3'}`}>
+        <div className={`absolute left-1/2 flex -translate-x-1/2 gap-2 ${touch ? 'bottom-14 portrait:bottom-44' : 'bottom-3'}`}>
           {[0, 1, 2].filter((i) => !touch || hud.tools[i]).map((i) => (
             <div key={i} className={`flex h-12 w-24 items-center justify-center rounded-xl border text-xs font-bold ${hud.tools[i] ? 'border-amber-400/70 bg-amber-400/15 text-amber-200' : 'border-white/10 bg-black/40 text-white/30'}`}>
               {hud.tools[i] ? tools[hud.tools[i]] : 'empty'}{i === 0 && hud.tools[0] && <span className="ml-1 rounded bg-white/20 px-1 text-[9px]">E</span>}
